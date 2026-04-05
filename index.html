@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Video Background Page</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Honk&family=Roboto+Mono:wght@400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      overflow: hidden;
+      background: black;
+    }
+
+    .video-container {
+      display: flex;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .video-container video {
+      flex: 1;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transform: scale(1.01);
+    }
+
+    /* TEXT OVERLAY */
+    .overlay {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      color: white;
+      z-index: 10;
+      padding: 20px;
+    }
+
+    /* FIRST LINE (Honk) */
+    .line1 {
+      font-family: 'Honk', cursive;
+      font-size: 7rem;
+      line-height: 1.2;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+    }
+
+    /* OTHER LINES */
+    .line {
+      font-family: 'Roboto Mono', serif;
+      font-size: 2.2rem;
+      line-height: 1.4;
+      text-shadow: 0 2px 12px rgba(0,0,0,0.7);
+    }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      .video-container video {
+        display: none;
+        width: 100%;
+        transform: none;
+      }
+
+      .video-container video.active {
+        display: block;
+      }
+
+      .line1 {
+        font-size: 2.5rem;
+      }
+
+      .line {
+        font-size: 1.6rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="video-container">
+    <video autoplay muted loop playsinline>
+      <source src="video1.mp4" type="video/mp4">
+    </video>
+    <video autoplay muted loop playsinline>
+      <source src="video2.mp4" type="video/mp4">
+    </video>
+    <video autoplay muted loop playsinline>
+      <source src="video3.mp4" type="video/mp4">
+    </video>
+  </div>
+
+  <div class="overlay">
+    <div class="line1">manolinclusive</div>
+    <div class="line">one more festival</div>
+    <div class="line">22-24.05</div>
+    <div class="line">varvara</div>
+  </div>
+
+  <script>
+    function handleMobileVideo() {
+      if (window.innerWidth <= 768) {
+        const videos = document.querySelectorAll('.video-container video');
+        const randomIndex = Math.floor(Math.random() * videos.length);
+
+        videos.forEach((video, index) => {
+          video.classList.toggle('active', index === randomIndex);
+        });
+      }
+    }
+
+    handleMobileVideo();
+  </script>
+
+</body>
+</html>
